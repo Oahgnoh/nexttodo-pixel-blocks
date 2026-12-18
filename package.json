@@ -1,10 +1,10 @@
 {
-  "name": "nexttodo-plugin-template",
+  "name": "nexttodo-pixel-blocks",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "nexttodo-plugin dev",
-    "build": "tsc && nexttodo-plugin build",
+    "build": "tsc && nexttodo-plugin build && node tools/name-artifact.mjs",
     "check": "nexttodo-plugin check"
   },
   "devDependencies": {

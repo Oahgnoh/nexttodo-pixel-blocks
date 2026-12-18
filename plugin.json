@@ -1,12 +1,140 @@
 {
-  "name": { "zh": "今天截止", "en": "Due today" },
-  "description": { "zh": "列出今天截止和已经过期的事项", "en": "Lists the tasks due today or overdue" },
-  "author": { "name": "NextTodo" },
-  "version": "1.0.0",
-  "api": "1.0",
-  "categories": ["view"],
+  "name": { "zh": "像素方块", "en": "Pixel Blocks" },
+  "description": {
+    "zh": "方块、硬边框与草绿点缀的像素风主题",
+    "en": "A pixel-art theme with blocky edges and grass-green accents"
+  },
+  "author": { "name": "Oahgnoh" },
+  "version": "1.2.0",
+  "api": "1.3",
+  "categories": ["theme"],
   "icon": "icon.svg",
   "screens": ["phone", "computer"],
-  "permissions": ["read"],
-  "pages": [{ "id": "today", "title": { "zh": "今天截止", "en": "Due today" }, "icon": "icon.svg", "file": "index.html" }]
+  "themes": [
+    {
+      "id": "pixel-blocks",
+      "name": { "zh": "像素方块", "en": "Pixel Blocks" },
+      "base": "plain",
+      "light": {
+        "surface": "#FAF8F2",
+        "surface-low": "#F6F3EC",
+        "surface-container": "#F1EDE4",
+        "surface-high": "#EBE6DC",
+        "group": "#FDFBF7",
+        "text": "#201E1A",
+        "text-variant": "#4A463D",
+        "outline": "#6B6558",
+        "outline-variant": "#CFC7B7",
+        "warn": "#8A5100",
+        "on-warn": "#FFFFFF",
+        "error": "#BA1A1A",
+        "error-container": "#FFDAD6",
+        "accent": "#285D08",
+        "selection": "#E4EDD2",
+        "on-selection": "#234F06",
+        "font": "Ark Pixel 12px Prop zh-Hans",
+        "title-font": "Ark Pixel 12px Prop zh-Hans"
+      },
+      "dark": {
+        "surface": "#1D1C1A",
+        "surface-low": "#1A1917",
+        "surface-container": "#23211D",
+        "surface-high": "#2A2723",
+        "group": "#26241F",
+        "text": "#EDEAE0",
+        "text-variant": "#B8B3A5",
+        "outline": "#8A8476",
+        "outline-variant": "#4D463C",
+        "warn": "#FFB870",
+        "on-warn": "#4A2800",
+        "error": "#FFB4AB",
+        "error-container": "#93000A",
+        "accent": "#8ED13A",
+        "selection": "#263C10",
+        "on-selection": "#E8F0D8",
+        "font": "Ark Pixel 12px Prop zh-Hans",
+        "title-font": "Ark Pixel 12px Prop zh-Hans"
+      },
+      "fonts": [
+        {
+          "family": "Ark Pixel 12px Prop zh-Hans",
+          "file": "assets/fonts/ark-pixel.woff2",
+          "weight": 400,
+          "style": "normal"
+        }
+      ],
+      "images": {
+        "light": "assets/images/bg-day.png",
+        "dark": "assets/images/bg-night.png"
+      },
+      "sounds": {
+        "done": "assets/sounds/done.wav",
+        "unlock": "assets/sounds/unlock.wav",
+        "clear": "assets/sounds/clear.wav"
+      },
+      "icons": {
+        "add": "assets/icons/add.svg",
+        "attachment": "assets/icons/attachment.svg",
+        "back": "assets/icons/back.svg",
+        "calendar": "assets/icons/calendar.svg",
+        "close": "assets/icons/close.svg",
+        "delete": "assets/icons/delete.svg",
+        "done": "assets/icons/done.svg",
+        "due": "assets/icons/due.svg",
+        "filter": "assets/icons/filter.svg",
+        "folder": "assets/icons/folder.svg",
+        "graph": "assets/icons/graph.svg",
+        "list": "assets/icons/list.svg",
+        "more": "assets/icons/more.svg",
+        "next": "assets/icons/next.svg",
+        "people": "assets/icons/people.svg",
+        "plugins": "assets/icons/plugins.svg",
+        "reminder": "assets/icons/reminder.svg",
+        "repeat": "assets/icons/repeat.svg",
+        "search": "assets/icons/search.svg",
+        "settings": "assets/icons/settings.svg",
+        "start": "assets/icons/start.svg",
+        "tag": "assets/icons/tag.svg",
+        "undo": "assets/icons/undo.svg"
+      },
+      "folders": {
+        "red": "#B02E26",
+        "orange": "#E38C0A",
+        "amber": "#D9A312",
+        "yellow": "#E3C618",
+        "lime": "#6DB01E",
+        "green": "#4C7C1B",
+        "teal": "#168A83",
+        "cyan": "#3BA8BE",
+        "blue": "#3A5BA9",
+        "indigo": "#4B4C9E",
+        "purple": "#8A4FB0",
+        "pink": "#D2709B",
+        "brown": "#835432",
+        "gray": "#6B6B6B"
+      },
+      "style": {
+        "radius": { "card": 0, "control": 0, "dialog": 0 },
+        "cards": "inset",
+        "edge": "shadow",
+        "separators": "full",
+        "controls": "plain",
+        "title": { "weight": 400, "tracking": 0 },
+        "icons": "regular",
+        "rows": { "look": "cards", "density": "standard", "done": "fade" },
+        "checkbox": { "shape": "square", "stroke": 2, "mark": "check" },
+        "badges": "outlined",
+        "text": { "weight": 400, "leading": "standard" },
+        "bar": { "look": "solid", "marker": "underline" },
+        "panels": "solid",
+        "buttons": "outlined",
+        "inputs": "outlined",
+        "shadow": { "x": 0, "y": 4, "blur": 0, "opacity": 30 },
+        "today": "square",
+        "graph": { "radius": 0, "edges": "straight", "width": 2 },
+        "motion": { "look": "plain", "speed": 80 },
+        "done": "burst"
+      }
+    }
+  ]
 }

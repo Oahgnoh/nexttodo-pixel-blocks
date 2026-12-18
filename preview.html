@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素方块 1.2.0 · 主题预览</title>
+<style>
+@font-face { font-family: pixel; src: url('assets/fonts/ark-pixel.woff2') format('woff2'); }
+:root {
+  --l-surface:#FAF8F2; --l-low:#F6F3EC; --l-group:#FDFBF7;
+  --l-text:#201E1A; --l-variant:#4A463D; --l-outline:#6B6558; --l-outline-v:#CFC7B7; --l-primary:#285D08;
+  --l-sel:#E4EDD2; --l-onsel:#234F06;
+  --d-surface:#1D1C1A; --d-low:#1A1917; --d-group:#26241F;
+  --d-text:#EDEAE0; --d-variant:#B8B3A5; --d-outline:#8A8476; --d-outline-v:#4D463C; --d-primary:#8ED13A;
+  --d-sel:#263C10; --d-onsel:#E8F0D8;
+}
+* { box-sizing: border-box; }
+body { margin:0; padding:28px 24px 48px; font-family:pixel, monospace; background:#e7e4db; color:#201e1a; }
+h1 { font-size:22px; margin:0 0 4px; }
+.desc { margin:0; font-size:13px; color:#4a463d; line-height:1.7; }
+.badge { display:inline-block; background:#285D08; color:#fff; font-size:11px; padding:3px 8px; margin-left:8px; vertical-align:3px; }
+h2 { font-size:15px; margin:32px 0 12px; border-left:4px solid #285D08; padding-left:8px; }
+.note { font-size:12px; color:#4a463d; margin:0 0 12px; line-height:1.7; }
+.desktop { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.window { border:2px solid #6b6558; box-shadow:6px 6px 0 rgba(0,0,0,.18); overflow:hidden; }
+.window.light { --surface:var(--l-surface); --low:var(--l-low); --group:var(--l-group);
+  --text:var(--l-text); --variant:var(--l-variant); --outline:var(--l-outline); --outline-v:var(--l-outline-v);
+  --primary:var(--l-primary); --sel:var(--l-sel); --onsel:var(--l-onsel); --veil:rgba(255,255,255,.30); }
+.window.dark { --surface:var(--d-surface); --low:var(--d-low); --group:var(--d-group);
+  --text:var(--d-text); --variant:var(--d-variant); --outline:var(--d-outline); --outline-v:var(--d-outline-v);
+  --primary:var(--d-primary); --sel:var(--d-sel); --onsel:var(--d-onsel); --veil:rgba(0,0,0,.35); }
+.win-label { font-size:11px; color:#4a463d; padding:0 0 6px; }
+.frame { display:grid; grid-template-columns:150px 1fr; height:300px; background:var(--surface); color:var(--text); }
+.side { background:var(--low); border-right:1px solid var(--outline-v); padding:12px 10px; }
+.brand { font-size:12px; color:var(--primary); border:2px solid var(--primary); padding:6px; text-align:center; margin-bottom:14px; }
+.nav { font-size:11px; padding:7px 8px; margin-bottom:4px; color:var(--variant); display:flex; align-items:center; gap:7px; }
+.nav.sel { background:var(--sel); color:var(--onsel); }
+.nav .dot { width:8px; height:8px; background:currentColor; flex:none; }
+.main { position:relative; display:flex; flex-direction:column; min-width:0; }
+.bg { position:absolute; inset:0; background-size:cover; background-position:center; }
+.window.light .bg { background-image:linear-gradient(var(--veil),var(--veil)), url('assets/images/bg-day.png'); }
+.window.dark .bg { background-image:linear-gradient(var(--veil),var(--veil)), url('assets/images/bg-night.png'); }
+.content { position:relative; padding:14px 12px 0; flex:1; min-height:0; }
+.htitle { font-size:14px; margin:2px 0 12px; }
+.card { background:var(--group); border:2px solid var(--outline-v); box-shadow:4px 4px 0 var(--outline-v); padding:10px; margin-bottom:9px; }
+.row { display:flex; align-items:center; gap:8px; font-size:11px; padding:6px 4px; }
+.row + .row { border-top:1px solid var(--outline-v); }
+.row.sel { background:var(--sel); margin:0 -4px; padding:6px 8px; border-top:0; }
+.row.sel .tasktext { color:var(--onsel); }
+.box { width:12px; height:12px; border:2px solid var(--outline); flex:none; }
+.box.on { background:var(--primary); border-color:var(--primary); position:relative; }
+.box.on::after { content:''; position:absolute; left:3px; top:0; width:4px; height:7px; border:solid var(--group); border-width:0 2px 2px 0; transform:rotate(45deg); }
+.tag { margin-left:auto; font-size:9px; border:1px solid var(--outline); color:var(--variant); padding:1px 4px; }
+.press { display:inline-block; font-size:11px; padding:6px 10px; margin-top:2px; border:2px solid var(--primary); color:var(--primary); background:var(--sel); }
+
+.assets { display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start; }
+.assets figure { margin:0; font-size:11px; text-align:center; }
+.swatches { display:flex; flex-wrap:wrap; gap:6px; }
+.sw { width:96px; height:34px; border:2px solid #6b6558; font-size:9px; display:flex; align-items:center; justify-content:center; }
+.icons { display:grid; grid-template-columns:repeat(auto-fill, minmax(76px,1fr)); gap:7px; }
+.ic { display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 3px; background:#fdfbf7; border:2px solid #6b6558; font-size:10px; }
+.ic img { width:22px; height:22px; image-rendering:pixelated; }
+code { font-size:11px; background:#dedacf; padding:2px 5px; }
+</style>
+</head>
+<body>
+<h1>像素方块 / Pixel Blocks <span class="badge">v1.2.0</span></h1>
+<p class="desc">v1.2.0：背景改为低饱和像素石砖，退成安静舞台；移除宝石与页头，把点缀转移到交互高频处——选中行、左栏选中项与按下按钮的草绿选中底色。仍基于内置 plain，深浅色与系统字号自动跟随。</p>
+
+<h2>① 点缀的新位置 · 选中态</h2>
+<p class="note">页头原本是静态装饰，只在手机端出现且滚走就没了。现在点缀跟着注意力走：左栏选中项、选中的事项行、按下的按钮都用草绿底色（<code>selection</code> / <code>on-selection</code>），对比度均通过严格检查。</p>
+<div class="desktop">
+  <div>
+    <div class="win-label">白昼 · Daytime（浅色）</div>
+    <div class="window light"><div class="frame">
+      <div class="side"><div class="brand">像素方块</div>
+        <div class="nav sel"><span class="dot"></span>接下来</div><div class="nav">日历</div><div class="nav">文件夹</div><div class="nav">已完成</div></div>
+      <div class="main"><div class="bg"></div><div class="content">
+        <div class="htitle">接下来</div><div class="card">
+          <div class="row sel"><span class="box"></span><span class="tasktext">整理工作台</span><span class="tag">今天</span></div>
+          <div class="row"><span class="box on"></span>收集木头 × 16</div>
+          <div class="row"><span class="box"></span>升级镐子<span class="tag">等待</span></div>
+        </div><span class="press">按下的按钮</span>
+      </div></div>
+    </div></div>
+  </div>
+  <div>
+    <div class="win-label">地底 · Cave（深色）</div>
+    <div class="window dark"><div class="frame">
+      <div class="side"><div class="brand">像素方块</div>
+        <div class="nav sel"><span class="dot"></span>接下来</div><div class="nav">日历</div><div class="nav">文件夹</div><div class="nav">已完成</div></div>
+      <div class="main"><div class="bg"></div><div class="content">
+        <div class="htitle">接下来</div><div class="card">
+          <div class="row sel"><span class="box"></span><span class="tasktext">整理工作台</span><span class="tag">今天</span></div>
+          <div class="row"><span class="box on"></span>收集木头 × 16</div>
+          <div class="row"><span class="box"></span>升级镐子<span class="tag">等待</span></div>
+        </div><span class="press">按下的按钮</span>
+      </div></div>
+    </div></div>
+  </div>
+</div>
+
+<h2>② 背景 · 低饱和像素石砖</h2>
+<p class="note">1024px 点阵铺满不放大；蒙 30% 白（浅）/ 35% 黑（深）后是安静的石墙纹理，方块感保留但不与任务内容争注意力。</p>
+<div class="assets">
+  <figure><div style="width:180px;height:120px;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),url('assets/images/bg-day.png') center/cover"></div>白昼 · 石砖</figure>
+  <figure><div style="width:180px;height:120px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url('assets/images/bg-night.png') center/cover"></div>地底 · 石砖</figure>
+</div>
+
+<h2>③ 色阶 · 侧栏 / 内容 / 卡片 / 选中</h2>
+<div class="swatches">
+  <div class="sw" style="background:#FAF8F2">surface 内容</div>
+  <div class="sw" style="background:#F6F3EC">surface-low 侧栏</div>
+  <div class="sw" style="background:#FDFBF7;color:#4A463D">group 卡片</div>
+  <div class="sw" style="background:#E4EDD2;color:#234F06">selection 浅</div>
+  <div class="sw" style="background:#1D1C1A;color:#EDEAE0">surface 深色</div>
+  <div class="sw" style="background:#1A1917;color:#EDEAE0">low 深色侧栏</div>
+  <div class="sw" style="background:#263C10;color:#E8F0D8">selection 深</div>
+</div>
+
+<h2>④ 替换图标 · 23 个</h2>
+<div class="icons">
+  <div class="ic"><img src="assets/icons/add.svg" alt="">add</div>
+  <div class="ic"><img src="assets/icons/calendar.svg" alt="">calendar</div>
+  <div class="ic"><img src="assets/icons/folder.svg" alt="">folder</div>
+  <div class="ic"><img src="assets/icons/done.svg" alt="">done</div>
+  <div class="ic"><img src="assets/icons/search.svg" alt="">search</div>
+  <div class="ic"><img src="assets/icons/settings.svg" alt="">settings</div>
+  <div class="ic"><img src="assets/icons/delete.svg" alt="">delete</div>
+  <div class="ic"><img src="assets/icons/undo.svg" alt="">undo</div>
+  <div class="ic"><img src="assets/icons/graph.svg" alt="">graph</div>
+  <div class="ic"><img src="assets/icons/reminder.svg" alt="">reminder</div>
+  <div class="ic"><img src="assets/icons/repeat.svg" alt="">repeat</div>
+  <div class="ic"><img src="assets/icons/due.svg" alt="">due</div>
+  <div class="ic"><img src="assets/icons/tag.svg" alt="">tag</div>
+  <div class="ic"><img src="assets/icons/attachment.svg" alt="">attachment</div>
+  <div class="ic"><img src="assets/icons/people.svg" alt="">people</div>
+  <div class="ic"><img src="assets/icons/plugins.svg" alt="">plugins</div>
+  <div class="ic"><img src="assets/icons/filter.svg" alt="">filter</div>
+  <div class="ic"><img src="assets/icons/list.svg" alt="">list</div>
+  <div class="ic"><img src="assets/icons/back.svg" alt="">back</div>
+  <div class="ic"><img src="assets/icons/next.svg" alt="">next</div>
+  <div class="ic"><img src="assets/icons/close.svg" alt="">close</div>
+  <div class="ic"><img src="assets/icons/more.svg" alt="">more</div>
+  <div class="ic"><img src="assets/icons/start.svg" alt="">start</div>
+</div>
+</body>
+</html>
