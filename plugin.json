@@ -1,19 +1,32 @@
 {
-  "name": { "zh": "像素方块", "en": "Pixel Blocks" },
+  "name": {
+    "zh": "像素方块",
+    "en": "Pixel Blocks"
+  },
   "description": {
     "zh": "方块、硬边框与草绿点缀的像素风主题",
     "en": "A pixel-art theme with blocky edges and grass-green accents"
   },
-  "author": { "name": "Oahgnoh" },
-  "version": "1.2.0",
+  "author": {
+    "name": "Oahgnoh"
+  },
+  "version": "1.3.0",
   "api": "1.3",
-  "categories": ["theme"],
+  "categories": [
+    "theme"
+  ],
   "icon": "icon.svg",
-  "screens": ["phone", "computer"],
+  "screens": [
+    "phone",
+    "computer"
+  ],
   "themes": [
     {
       "id": "pixel-blocks",
-      "name": { "zh": "像素方块", "en": "Pixel Blocks" },
+      "name": {
+        "zh": "像素方块",
+        "en": "Pixel Blocks"
+      },
       "base": "plain",
       "light": {
         "surface": "#FAF8F2",
@@ -114,27 +127,176 @@
         "gray": "#6B6B6B"
       },
       "style": {
-        "radius": { "card": 0, "control": 0, "dialog": 0 },
+        "radius": {
+          "card": 0,
+          "control": 0,
+          "dialog": 0
+        },
         "cards": "inset",
         "edge": "shadow",
         "separators": "full",
         "controls": "plain",
-        "title": { "weight": 400, "tracking": 0 },
+        "title": {
+          "weight": 400,
+          "tracking": 0
+        },
         "icons": "regular",
-        "rows": { "look": "cards", "density": "standard", "done": "fade" },
-        "checkbox": { "shape": "square", "stroke": 2, "mark": "check" },
+        "rows": {
+          "look": "cards",
+          "density": "standard",
+          "done": "fade"
+        },
+        "checkbox": {
+          "shape": "square",
+          "stroke": 2,
+          "mark": "check"
+        },
         "badges": "outlined",
-        "text": { "weight": 400, "leading": "standard" },
-        "bar": { "look": "solid", "marker": "underline" },
+        "text": {
+          "weight": 400,
+          "leading": "standard"
+        },
+        "bar": {
+          "look": "solid",
+          "marker": "underline"
+        },
         "panels": "solid",
         "buttons": "outlined",
         "inputs": "outlined",
-        "shadow": { "x": 0, "y": 4, "blur": 0, "opacity": 30 },
+        "shadow": {
+          "x": 0,
+          "y": 4,
+          "blur": 0,
+          "opacity": 30
+        },
         "today": "square",
-        "graph": { "radius": 0, "edges": "straight", "width": 2 },
-        "motion": { "look": "plain", "speed": 80 },
+        "graph": {
+          "radius": 0,
+          "edges": "straight",
+          "width": 2
+        },
+        "motion": {
+          "look": "plain",
+          "speed": 80
+        },
         "done": "burst"
-      }
+      },
+      "options": [
+        {
+          "id": "background",
+          "name": {
+            "zh": "背景",
+            "en": "Background"
+          },
+          "choices": [
+            {
+              "id": "stone",
+              "name": {
+                "zh": "石砖",
+                "en": "Stone"
+              },
+              "images": {
+                "light": "assets/images/bg-stone-day.png",
+                "dark": "assets/images/bg-stone-night.png"
+              },
+              "light": {
+                "accent": "#285D08",
+                "selection": "#E4EDD2",
+                "on-selection": "#234F06"
+              },
+              "dark": {
+                "accent": "#8ED13A",
+                "selection": "#263C10",
+                "on-selection": "#E8F0D8"
+              }
+            },
+            {
+              "id": "planks",
+              "name": {
+                "zh": "橡木木板",
+                "en": "Oak planks"
+              },
+              "images": {
+                "light": "assets/images/bg-planks-day.png",
+                "dark": "assets/images/bg-planks-night.png"
+              },
+              "light": {
+                "accent": "#8A5100",
+                "selection": "#F2E6D2",
+                "on-selection": "#6B3D00"
+              },
+              "dark": {
+                "accent": "#E8A860",
+                "selection": "#3A2B18",
+                "on-selection": "#F5DCC0"
+              }
+            },
+            {
+              "id": "gravel",
+              "name": {
+                "zh": "细砂砾",
+                "en": "Fine gravel"
+              },
+              "images": {
+                "light": "assets/images/bg-gravel-day.png",
+                "dark": "assets/images/bg-gravel-night.png"
+              },
+              "light": {
+                "accent": "#3A5BA9",
+                "selection": "#E1E8F4",
+                "on-selection": "#273F75"
+              },
+              "dark": {
+                "accent": "#8FB3E8",
+                "selection": "#1D2B42",
+                "on-selection": "#DCE8F8"
+              }
+            },
+            {
+              "id": "grass",
+              "name": {
+                "zh": "鼠尾草草地",
+                "en": "Sage grass"
+              },
+              "images": {
+                "light": "assets/images/bg-grass-day.png",
+                "dark": "assets/images/bg-grass-night.png"
+              },
+              "light": {
+                "accent": "#2F6B0B",
+                "selection": "#E0EFCE",
+                "on-selection": "#224B06"
+              },
+              "dark": {
+                "accent": "#9AD84A",
+                "selection": "#253B10",
+                "on-selection": "#E8F2D6"
+              }
+            },
+            {
+              "id": "stars",
+              "name": {
+                "zh": "星夜",
+                "en": "Starry night"
+              },
+              "images": {
+                "light": "assets/images/bg-stars-day.png",
+                "dark": "assets/images/bg-stars-night.png"
+              },
+              "light": {
+                "accent": "#4B4C9E",
+                "selection": "#E6E5F5",
+                "on-selection": "#33346F"
+              },
+              "dark": {
+                "accent": "#A9A8F0",
+                "selection": "#252541",
+                "on-selection": "#E4E3F7"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
