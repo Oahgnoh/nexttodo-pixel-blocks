@@ -10,12 +10,17 @@
   "author": {
     "name": "Oahgnoh"
   },
-  "version": "1.3.0",
+  "version": "1.4.0",
   "api": "1.3",
   "categories": [
     "theme"
   ],
   "icon": "icon.svg",
+  "screenshots": [
+    "screenshots/stone-day.png",
+    "screenshots/planks-day.png",
+    "screenshots/stars-night.png"
+  ],
   "screens": [
     "phone",
     "computer"

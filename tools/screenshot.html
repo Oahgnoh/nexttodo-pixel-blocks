@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Blocks screenshot</title>
+<style>
+@font-face { font-family: pixel; src: url('../assets/fonts/ark-pixel.woff2') format('woff2'); }
+:root {
+  --l-surface:#FAF8F2; --l-low:#F6F3EC; --l-group:#FDFBF7; --l-text:#201E1A;
+  --l-variant:#4A463D; --l-outline:#6B6558; --l-outline-v:#CFC7B7;
+  --d-surface:#1D1C1A; --d-low:#1A1917; --d-group:#26241F; --d-text:#EDEAE0;
+  --d-variant:#B8B3A5; --d-outline:#8A8476; --d-outline-v:#4D463C;
+}
+* { box-sizing: border-box; }
+html, body { margin:0; width:100vw; height:100vh; overflow:hidden; background:#FF00FF; }
+body { font-family: pixel, monospace; color: var(--text); }
+.frame { display:grid; grid-template-columns:230px 1fr; height:100vh; }
+.side { background:var(--low); border-right:1px solid var(--outline-v); padding:20px 14px; }
+.brand { display:flex; align-items:center; gap:10px; font-size:15px; color:var(--primary); margin-bottom:26px; }
+.brand .mark { width:28px; height:28px; border:3px solid var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size:14px; }
+.nav { font-size:14px; padding:12px 12px; margin-bottom:6px; color:var(--variant); display:flex; align-items:center; gap:11px; }
+.nav.sel { background:var(--sel); color:var(--onsel); }
+.nav .dot { width:10px; height:10px; background:currentColor; flex:none; }
+.nav .count { margin-left:auto; font-size:12px; opacity:.65; }
+.side-foot { position:absolute; bottom:20px; left:14px; font-size:12px; color:var(--variant); }
+.main { position:relative; overflow:hidden; }
+.bg { position:absolute; inset:0; background-size:cover; background-position:center; }
+.content { position:relative; height:100%; display:flex; flex-direction:column; padding:26px 30px 0; }
+.topbar { display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+.htitle { font-size:20px; }
+.today { display:inline-flex; width:34px; height:34px; align-items:center; justify-content:center; background:var(--primary); color:var(--group); font-size:15px; }
+.spacer { flex:1; }
+.search { font-size:13px; color:var(--variant); border:2px solid var(--outline-v); padding:8px 12px; }
+.card { background:var(--group); border:2px solid var(--outline-v); box-shadow:5px 5px 0 var(--outline-v); padding:16px 18px; margin-bottom:14px; }
+.card-title { font-size:13px; color:var(--variant); margin-bottom:8px; }
+.row { display:flex; align-items:center; gap:12px; font-size:15px; padding:11px 6px; }
+.row + .row { border-top:1px solid var(--outline-v); }
+.row.sel { background:var(--sel); margin:0 -6px; padding:11px 12px; border-top:0; }
+.row.sel .tasktext { color:var(--onsel); }
+.box { width:18px; height:18px; border:3px solid var(--outline); flex:none; }
+.box.on { background:var(--primary); border-color:var(--primary); position:relative; }
+.box.on::after { content:''; position:absolute; left:4px; top:0; width:5px; height:10px; border:solid var(--group); border-width:0 3px 3px 0; transform:rotate(45deg); }
+.tag { margin-left:auto; font-size:12px; border:2px solid var(--outline-v); color:var(--variant); padding:3px 8px; }
+.tag.hot { border-color:var(--primary); color:var(--primary); }
+.addbar { margin-top:auto; background:var(--group); border-top:2px solid var(--outline-v); padding:16px 30px; font-size:14px; color:var(--variant); display:flex; align-items:center; gap:10px; }
+.addbar .plus { width:26px; height:26px; border:2px solid var(--primary); color:var(--primary); display:inline-flex; align-items:center; justify-content:center; font-size:18px; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="side">
+    <div class="brand"><span class="mark">▦</span>像素方块</div>
+    <div class="nav sel"><span class="dot"></span>接下来<span class="count">4</span></div>
+    <div class="nav"><span class="dot"></span>日历</div>
+    <div class="nav"><span class="dot"></span>文件夹</div>
+    <div class="nav"><span class="dot"></span>已完成</div>
+    <div class="side-foot">Oahgnoh · v1.4.0</div>
+  </div>
+  <div class="main">
+    <div class="bg" id="bg"></div>
+    <div class="content">
+      <div class="topbar"><span class="htitle">接下来</span><span class="today" id="today">18</span><span class="spacer"></span><span class="search">⌕ 搜索事项</span></div>
+      <div class="card">
+        <div class="card-title">今天 · 12月18日</div>
+        <div class="row sel"><span class="box"></span><span class="tasktext">整理工作台</span><span class="tag hot">今天</span></div>
+        <div class="row"><span class="box on"></span><span style="opacity:.6">收集木头 × 16</span></div>
+        <div class="row"><span class="box"></span><span>升级镐子</span><span class="tag">等待</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">接下来</div>
+        <div class="row"><span class="box"></span><span>前往下界要塞</span><span class="tag">12月20日</span></div>
+        <div class="row"><span class="box"></span><span>给村庄送信</span><span class="tag">文件夹</span></div>
+      </div>
+      <div class="addbar"><span class="plus">+</span>添加事项</div>
+    </div>
+  </div>
+</div>
+<script>
+const P = {
+  'stone-day':  {night:0, accent:'#285D08', sel:'#E4EDD2', onsel:'#234F06', bg:'stone-day'},
+  'planks-day': {night:0, accent:'#8A5100', sel:'#F2E6D2', onsel:'#6B3D00', bg:'planks-day'},
+  'gravel-day': {night:0, accent:'#3A5BA9', sel:'#E1E8F4', onsel:'#273F75', bg:'gravel-day'},
+  'grass-night':{night:1, accent:'#9AD84A', sel:'#253B10', onsel:'#E8F2D6', bg:'grass-night'},
+  'stars-night':{night:1, accent:'#A9A8F0', sel:'#252541', onsel:'#E4E3F7', bg:'stars-night'},
+  'stone-night':{night:1, accent:'#8ED13A', sel:'#263C10', onsel:'#E8F0D8', bg:'stone-night'},
+};
+const key = (location.hash.slice(1) || 'stone-day');
+const p = P[key] || P['stone-day'];
+const r = document.documentElement.style;
+const L = {surface:'--l-surface',low:'--l-low',group:'--l-group',text:'--l-text',variant:'--l-variant',outline:'--l-outline',outlineV:'--l-outline-v'};
+const D = {surface:'--d-surface',low:'--d-low',group:'--d-group',text:'--d-text',variant:'--d-variant',outline:'--d-outline',outlineV:'--d-outline-v'};
+const T = p.night ? D : L;
+r.setProperty('--surface', `var(${T.surface})`);
+r.setProperty('--low', `var(${T.low})`);
+r.setProperty('--group', `var(${T.group})`);
+r.setProperty('--text', `var(${T.text})`);
+r.setProperty('--variant', `var(${T.variant})`);
+r.setProperty('--outline', `var(${T.outline})`);
+r.setProperty('--outline-v', `var(${T.outlineV})`);
+r.setProperty('--primary', p.accent);
+r.setProperty('--sel', p.sel);
+r.setProperty('--onsel', p.onsel);
+const veil = p.night ? 'rgba(0,0,0,.35)' : 'rgba(255,255,255,.30)';
+document.getElementById('bg').style.backgroundImage = `linear-gradient(${veil},${veil}),url('../assets/images/bg-${p.bg}.png')`;
+</script>
+</body>
+</html>

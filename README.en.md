@@ -1,38 +1,70 @@
-[简体中文](README.md)
+Pixel Blocks is a blocky pixel-art theme: square-cornered cards, hard edges, blocky checkboxes and a pixel font with Simplified Chinese — like returning to your first spawn point.
 
-Pixel Blocks is a pixel-art theme built from squares: square-cornered cards, hard edges, blocky checkboxes, grass textures and green accents, like returning to your first spawn point.
+Five backgrounds are switchable at any time — stone, oak planks, fine gravel, sage grass and starry night — and the theme colour changes with the background: primary buttons, checkboxes, today's date, selected rows and sidebar items all adopt that background's matching colours.
 
-It comes with a light "Daytime" and a dark "Cave" palette, 23 replacement icons, a pixel font with Simplified Chinese, five switchable backgrounds, and three 8-bit sounds for done, unlocked and cleared.
+Pick "Pixel Blocks" in Settings → Appearance, then choose a background under Theme options → Background below it. The light "Daytime" and dark "Cave" palettes follow your system, and your choice is stored on this device.
 
-v1.3.0: switchable backgrounds. Pick stone, oak planks, fine gravel, sage grass or starry night in Settings → Appearance → Theme options → Background; the **theme colour changes with it** — primary buttons, checkboxes, today's date, and the selection tint on rows and sidebar items all switch to that background's matching colours. The choice is stored on this device. v1.2.0 made the background low-saturation pixel stone, removed the gem and header, and moved the accent to where your attention already is; v1.1.0 unified the sidebar/content/card colour scale.
+It includes 23 replacement icons and three 8-bit sounds, and is based on the built-in plain theme so text size and interface language follow NextTodo automatically.
+
+## Five backgrounds
+
+| Background | Matching colour | Character |
+|---|---|---|
+| Stone (default) | Grass green | A quiet pixel stone wall, the most restrained |
+| Oak planks | Warm amber | Warm wood grain, the least distracting |
+| Fine gravel | Slate blue | Neutral grey-blue grain, the calmest |
+| Sage grass | Fresh green | Low-saturation grass pixels, the most recognisable |
+| Starry night | Indigo | Smooth night sky with cross-shaped pixel stars |
+
+Every background has a light and a dark version, with text staying legible under the veil. Switching the background also switches the theme colours.
 
 ## Using it
 
-Pick "Pixel Blocks" in NextTodo's Settings → Appearance, then choose a background under Theme options → Background below it. To hear a sound when you tick a task, choose "Theme sound" in Settings → Completion sound. The unlock and clear sounds need "Other theme sounds" turned on under completion sounds; it is off by default.
+- **Pick the theme**: Settings → Appearance → Pixel Blocks
+- **Change the background**: Theme options → Background below the theme, five choices
+- **Completion sound**: choose "Theme sound" in Settings → Completion sound to hear it
+- **Unlock and clear sounds**: turn on "Other theme sounds" under completion sounds; off by default
+- **Dark mode**: follows your system, no separate setting
 
-It is based on the built-in plain theme, so light and dark, text size and interface language follow NextTodo automatically.
+## What's inside
+
+- Light "Daytime" and dark "Cave" palettes
+- 23 replacement icons and a pixel font with Simplified Chinese (Ark Pixel 12px, OFL licensed)
+- Five original 1024px pixel backgrounds, each with a light and a dark version
+- Three 8-bit sounds for done, unlocked and cleared
+- Square-cornered cards, hard shadows, blocky checkboxes, a block calendar and a burst completion animation
+
+It is based on the built-in plain theme, so light and dark, text size and interface language follow NextTodo automatically — no stylesheet of its own beyond colours, font and icons.
+
+## Changelog
+
+- **v1.4.0**: Intro pages rewritten to NextTodo's conventions, with three real-effect screenshots added
+- **v1.3.0**: Switchable backgrounds with theme colours that follow the background
+- **v1.2.0**: Low-saturation stone backdrop, gem and header removed, accents moved to selection states
+- **v1.1.0**: Unified sidebar/content/card colour scale and sharper textures
+- **v1.0.0**: First release
 
 ## Development
 
 You need Node.js 22.12 or later.
 
 1. `npm install`
-2. `npm run build` makes `dist/nexttodo-pixel-blocks-1.3.0.zip` (the name follows `version` in `plugin.json`; `dist/plugin.zip` is also made for releases)
+2. `npm run build` makes `dist/nexttodo-pixel-blocks-1.4.0.zip` (the name follows `version` in `plugin.json`; `dist/plugin.zip` is also made for releases)
 3. In NextTodo, pick the versioned package in Settings → Plugins → Add plugin → Install from file to try it
 4. Leave `npm run dev` running and turn on Developer mode at the bottom of Settings → Plugins; changes reload within seconds. On a phone, build and install from the file after every change.
 
 `npm run check -- --strict` checks installation rules and the community list's conventions; a theme that fails contrast is reported here.
 
-Theme values live in `themes` in `plugin.json`. Background switching is the `background` option in `themes[0].options`: each choice overrides `images` plus `accent`/`selection`/`on-selection` in both light and dark. Assets are in `assets/`: `icons/` for replacements, `images/` for backgrounds, `sounds/` for audio, and `fonts/` for the font. Icons and sounds come from `tools/generate-assets.py`, the five backgrounds from `tools/generate-backgrounds.py`; rerun them after changing a texture. Check each palette's contrast with `tools/check-options-contrast.py`.
+Theme values live in `themes` in `plugin.json`. Background switching is the `background` option in `themes[0].options`: each choice overrides `images` plus `accent`/`selection`/`on-selection` in both light and dark. Assets are in `assets/`: `icons/` for replacements, `images/` for backgrounds, `sounds/` for audio, `fonts/` for the font, and `screenshots/` for the intro images. Icons and sounds come from `tools/generate-assets.py`, the five backgrounds from `tools/generate-backgrounds.py`; rerun them after changing a texture. Check each palette's contrast with `tools/check-options-contrast.py`, and retake the screenshots with `tools/make-screenshots.py`.
 
 ## Releasing
 
 The repository needs to be public for others to install from GitHub.
 
 1. Change `version` in `plugin.json` and commit; keep `package-lock.json` and commit it too.
-2. Tag and push; the tag's message is what's new: `git tag -a v1.0.0 -m "First pixel release"`, `git push origin v1.0.0`.
+2. Tag and push; the tag's message is what's new: `git tag -a v1.4.0 -m "What's new"`, `git push origin v1.4.0`.
 3. GitHub Actions checks it and makes a Release with `plugin.zip`. Anyone can then install it by pasting the repository's address in Add plugin, and it updates itself daily.
-4. To be on the community list, update to the newest check tool with `npm i -D @nexttodo/plugin@latest` before tagging, publish once `npm run check -- --strict` has nothing to say, then open a PR to [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins).
+4. To be on the community list, update to the newest check tool with `npm i -D @nexttodo/plugin@latest` before tagging, publish once `npm run check -- --strict` has nothing to say, then open a PR to [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins). A change to the name, description or screenshots also needs a PR to update your entry there.
 
 ## Commands
 
